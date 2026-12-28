@@ -46,7 +46,7 @@ app.delete('/api/persons/:id', async (request, response) => {
 })
 
 app.use((request, response) => response.status(404).json({ error: 'unknown endpoint' }))
-app.use((error, request, response, next) => {
+app.use((error, _request, response, _next) => {
   if (error.name === 'CastError') return response.status(400).json({ error: 'malformatted id' })
   if (error.name === 'ValidationError') return response.status(400).json({ error: error.message })
   if (error.type === 'entity.parse.failed') return response.status(400).json({ error: 'invalid JSON' })
